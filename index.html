@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Rekha!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      flex-direction: column;
+    }
+
+    h1, #countdown, #princess, #message {
+      color: #fff;
+      text-shadow: 2px 2px 5px #ff6f91;
+      z-index: 10;
+      position: relative;
+    }
+
+    #countdown {
+      font-size: 4em;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #princess {
+      font-size: 2em;
+      margin-bottom: 20px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #message {
+      font-size: 1.1em;
+      max-width: 700px;
+      line-height: 1.6;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      white-space: pre-wrap;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      padding: 0 10px;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      opacity: 0.7;
+      top: -10px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotateZ(360deg);
+      }
+    }
+
+    #unlock-section {
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      color: white;
+      position: relative;
+      z-index: 10;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1em;
+      margin-top: 10px;
+      width: 120px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background-color: #ff6f91;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      margin-left: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff3f71;
+    }
+
+    #error {
+      color: #ffcccc;
+      margin-top: 10px;
+      font-size: 0.9em;
+      display: none;
+    }
+
+    #hidden-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Unlock Riddle Section -->
+  <div id="unlock-section">
+    <h1>🎁 Your surprise is locked!</h1>
+    <p>Hint: What’s your age now?</p>
+    <input type="text" id="codeInput" placeholder="Enter age..." />
+    <button onclick="checkCode()">Unlock</button>
+    <div id="error">Oops! Try again, pookie 🤭</div>
+  </div>
+
+  <!-- Hidden Birthday Message Section -->
+  <div id="hidden-content">
+    <div id="countdown">3</div>
+    <div id="princess">Here you go, princess... You're 17! 🎉👑</div>
+    <div id="message">
+      maa epdi maa iruka,happy bday d thango💖💘i love you so much muwaah!!!!!l you will be loved maa,
+      youre special to me and you will be loved.enku yen nu terila buut i cannt stop my addiction to u maa...
+      youre damn special.....!!!!mathavanga kannuku nee ketta ponna terinjalum nee enaku epovum azhagi,
+      nallaponnu,vairo ellamey nee than..!! Summa overthink panatha maaa seriaaaa??? I know youre capable!! 
+      you can do many things and im proud of u evry day !!!epovum sirichite iru seriyaa?? appa iruken :) 
+      seri d thangooo sorry for small para in story and this web :( i hope i did ur bday better !! 
+      byee maa :D i love u so muchhh!! muwaahhhhh!💞💝HAPPY BIRTHDAY 
+      MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA MUWAHHHH !!! 
+      HAPPY AH IRUUUUUUUUU TATAAAWWWWWWWWWW
+    </div>
+  </div>
+
+  <script>
+    const colors = ['#FFC107', '#E91E63', '#9C27B0', '#03A9F4', '#4CAF50', '#FF5722'];
+
+    function createConfetti() {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      confetti.style.opacity = Math.random();
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }
+
+    setInterval(createConfetti, 200);
+
+    const countdown = document.getElementById('countdown');
+    const princess = document.getElementById('princess');
+    const message = document.getElementById('message');
+    const unlockSection = document.getElementById('unlock-section');
+    const errorText = document.getElementById('error');
+    const hiddenContent = document.getElementById('hidden-content');
+
+    const steps = ['3', '2', '1'];
+
+    function showCountdown(i = 0) {
+      if (i >= steps.length) {
+        countdown.style.opacity = 0;
+        setTimeout(() => {
+          princess.style.opacity = 1;
+          setTimeout(() => {
+            message.style.opacity = 1;
+          }, 1500);
+        }, 500);
+        return;
+      }
+      countdown.textContent = steps[i];
+      countdown.style.opacity = 1;
+      setTimeout(() => {
+        countdown.style.opacity = 0;
+        setTimeout(() => showCountdown(i + 1), 500);
+      }, 1000);
+    }
+
+    function checkCode() {
+      const input = document.getElementById("codeInput").value.trim();
+      if (input === "17") {
+        unlockSection.style.display = "none";
+        hiddenContent.style.display = "flex";
+        showCountdown();
+      } else {
+        errorText.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
